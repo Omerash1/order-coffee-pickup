@@ -8,37 +8,37 @@ async function main() {
   const products = [
     {
       name: 'House Blend',
-      price: 24.99,
+      price: 19.99,
       image: '/images/house-blend.jpg',
       description: 'Balanced medium roast with nutty undertones',
     },
     {
       name: 'Colombian Reserve',
-      price: 28.50,
+      price: 20.50,
       image: '/images/colombian.jpg',
       description: 'Single-origin with bright acidity and caramel notes',
     },
     {
       name: 'Dark Roast',
-      price: 22.75,
+      price: 19.75,
       image: '/images/dark-roast.jpg',
       description: 'Bold and smoky with low acidity',
     },
     {
       name: 'Ethiopian Sidamo',
-      price: 32.00,
+      price: 28.00,
       image: '/images/ethiopian.jpg',
       description: 'Wine-like body with floral aroma',
     },
     {
       name: 'Decaf Blend',
-      price: 26.25,
+      price: 15.25,
       image: '/images/decaf.jpg',
       description: 'Swiss water processed, full-bodied flavor',
     },
     {
       name: 'Cold Brew',
-      price: 18.99,
+      price: 10.99,
       image: '/images/cold-brew.jpg',
       description: 'Smooth concentrate, perfect for iced coffee',
     },

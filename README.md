@@ -15,7 +15,7 @@ A modern web application for coffee ordering with scheduled pickup in cities. Bu
 
 ```bash
 # 1. Clone the repository
-git clone <repo-url>
+git clone https://github.com/Omerash1/order-pickup.git
 cd coffee-shop
 
 # 2. Install dependencies

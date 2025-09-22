@@ -66,6 +66,7 @@
                 :max="maxDate"
                 required
               />
+              <p class="text-xs text-gray-500 mt-1">You can only choose pickup dates up to 3 days in advance</p>
             </div>
 
             <div>
@@ -169,9 +170,7 @@ const form = reactive({
 const submitting = ref(false)
 
 const availableTimes = [
-  '10:00', '10:30', '11:00', '11:30', '12:00', '12:30',
-  '13:00', '13:30', '14:00', '14:30', '15:00', '15:30',
-  '16:00', '16:30', '17:00', '17:30', '18:00'
+  '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00'
 ]
 
 const minDate = computed(() => {
@@ -185,6 +184,36 @@ const maxDate = computed(() => {
   maxDate.setDate(maxDate.getDate() + 3)
   return maxDate.toISOString().split('T')[0]
 })
+
+// Shabbat
+const isShabbat = (dateString: string) => {
+  const date = new Date(dateString)
+  return date.getDay() === 6
+}
+
+const validatePickupDate = () => {
+  if (!form.pickupDate) return
+  
+  const selectedDate = new Date(form.pickupDate)
+  const today = new Date()
+  const tomorrow = new Date(today)
+  tomorrow.setDate(today.getDate() + 1)
+  const maxAllowedDate = new Date(today)
+  maxAllowedDate.setDate(today.getDate() + 3)
+  
+  if (selectedDate < tomorrow || selectedDate > maxAllowedDate) {
+    form.pickupDate = ''
+    alert('Please select a pickup date between tomorrow and 3 days from today.')
+    return
+  }
+  
+  if (isShabbat(form.pickupDate)) {
+    form.pickupDate = ''
+    alert('Pickup is not available on Shabbat (Saturday). Please choose another day.')
+  }
+}
+
+watch(() => form.pickupDate, validatePickupDate)
 
 const submitOrder = async () => {
   submitting.value = true
