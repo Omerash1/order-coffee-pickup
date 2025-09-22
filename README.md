@@ -23,6 +23,8 @@ npm install
 
 # 3. Set up environment
 cp env.example .env
+# windows
+Copy-Item .env.example .env
 
 # 4. Initialize database
 npx prisma migrate dev --name init
@@ -33,6 +35,8 @@ npm run dev
 ```
 
 Visit `http://localhost:3000` to see the app!
+
+I am assuming no need for auth for the admin panel
 
 ## Tech Stack
 
